@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8"> <!-- Mengatur encoding karakter agar mendukung huruf latin -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <!-- Membuat tampilan website responsive di HP & laptop -->
+
+    <title>Profil Saya - [ISEP SETIA PERMANA]</title> <!-- Judul tab browser -->
+
+    <link rel="stylesheet" href="style.css"> <!-- Menghubungkan file CSS eksternal -->
+</head>
+<body>
+
+    <!-- Canvas untuk background bintang animasi -->
+    <canvas id="starfield"></canvas>
+
+    <div class="container"> <!-- Kontainer utama agar isi halaman berada di tengah -->
+
+        <!-- BAGIAN HEADER PROFIL -->
+        <header class="profile-header">
+            <!-- Foto profil -->
+            <img src="c:\Users\setia\OneDrive\사진\Saved Pictures\WhatsApp Image 2025-11-10 at 12.17.45_1f48778e.jpg" 
+                 alt="Foto Profil [ISEP SETIA PERMANA]" 
+                 class="profile-img">
+
+            <!-- Nama utama -->
+            <h1>[ISEP SETIA PERMANA]</h1>
+
+            <!-- Teks profesi / deskripsi singkat -->
+            <p class="tagline">[Profesi saya: Web Developer|Photo Editor]</p>
+        </header>
+
+        <main> <!-- Bagian isi utama halaman -->
+
+            <!-- BAGIAN TENTANG SAYA -->
+            <section id="tentang">
+                <h2>Tentang Saya</h2>
+                <p>
+                    <!-- Deskripsi tentang diri -->
+                    [Saya adalah mahasiswa Universitas Pamulang (UNPAM) semester 5 Program Studi Teknik Informatika. Saya lahir pada 27 februari 2004 di Sukabumi, dan saat ini tinggal di Tangerang Selatan.
+
+Saya memiliki minat yang kuat di bidang teknologi, terutama dalam pengembangan website dan dunia digital kreatif. Selama menjalani perkuliahan, saya terus mengembangkan kemampuan teknis, logika pemrograman, serta pemecahan masalah untuk menjadi seorang profesional di bidang IT.]
+                </p>
+            </section>
+
+            <!-- BAGIAN KEAHLIAN -->
+            <section id="keahlian">
+                <h2>Keahlian</h2>
+                <ul class="skill-list"> <!-- List keahlian -->
+                    <li>HTML & CSS</li>
+                    <li>JavaScript</li>
+                    <li>UI/UX Design</li>
+                    <li>Fotografer&Foto editor</li>
+                </ul>
+            </section>
+
+            <!-- BAGIAN PROYEK -->
+            <section id="proyek">
+                <h2>Proyek</h2>
+
+                <!-- PROYEK 1 -->
+                <div class="project-item">
+                    <h3>Website E-Commerce Berbasis Web1</h3>
+                    <p>[Saya mengembangkan sebuah website e-commerce grosir yang dirancang untuk memudahkan transaksi antara penjual dan pembeli dalam jumlah besar. Website ini saya buat sebagai bagian dari pengembangan kemampuan saya di bidang web development.]</p>
+                    <!-- Link menuju proyek -->
+                    <a href="https://website-grosir.vercel.app/" target="_blank">Lihat Proyek →</a>
+                </div>
+
+            </section>
+
+            <!-- BAGIAN KONTAK -->
+            <section id="kontak">
+                <h2>Hubungi Saya</h2>
+                <p>Anda bisa menghubungi saya melalui:</p>
+
+                <ul class="contact-list"> <!-- Daftar kontak -->
+                    <li>Email: 
+                        <a href="mailto:setia.isep321@gmail.com">setia.isep321@gmail.com</a>
+                    </li>
+
+                    <li>Instagram: 
+                        <a href="https://www.instagram.com/ispstya_" target="_blank">@ISPSTYA_</a>
+                    </li>
+                </ul>
+            </section>
+
+        </main>
+
+        <!-- BAGIAN FOOTER -->
+        <footer>
+            <p>&copy; 2025 [ISEP SETIA PERMANA].</p>
+        </footer>
+
+    </div> <!-- Penutup container -->
+
+    <!-- JAVASCRIPT BACKGROUND BINTANG ANIMASI -->
+    <script>
+
+        const canvas = document.getElementById("starfield"); 
+        // Mengambil elemen canvas
+
+        const ctx = canvas.getContext("2d"); 
+        // Mengambil konteks 2D untuk menggambar di canvas
+
+        function resize() {
+            // Menyesuaikan ukuran canvas dengan ukuran layar
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize(); // Menjalankan fungsi pertama kali
+        window.addEventListener("resize", resize); 
+        // Memperbarui canvas saat ukuran layar berubah
+
+        const stars = []; // Array untuk menyimpan data bintang
+        const starCount = 300; // Jumlah bintang
+
+        // Membuat bintang dengan posisi dan ukuran acak
+        for (let i = 0; i < starCount; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,  // posisi horizontal acak
+                y: Math.random() * canvas.height, // posisi vertikal acak
+                size: Math.random() * 2 + 0.5,    // ukuran bintang
+                speed: Math.random() * 0.4 + 0.2, // kecepatan jatuh bintang
+                color: getStarColor()             // warna acak
+            });
+        }
+
+        // Pilihan warna bintang
+        function getStarColor() {
+            const colors = ["#ffffff", "#aabfff", "#ffd6aa", "#cfcfff"];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Fungsi animasi bintang bergerak
+        function animate() {
+            ctx.fillStyle = "#0a0026"; // Warna langit / background galaxy
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Menggambar setiap bintang
+            stars.forEach(star => {
+                ctx.fillStyle = star.color; // warna bintang
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2); // bentuk bintang (bulat)
+                ctx.fill();
+
+                // Bintang bergerak ke bawah
+                star.y += star.speed;
+
+                // Jika bintang keluar layar → reset ke atas
+                if (star.y > canvas.height) {
+                    star.y = 0;
+                    star.x = Math.random() * canvas.width;
+                }
+            });
+
+            requestAnimationFrame(animate); 
+            // Loop animasi agar terus berjalan
+        }
+
+        animate(); // Memulai animasi bintang
+
+    </script>
+
+</body>
+</html>
